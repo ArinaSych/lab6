@@ -5,8 +5,8 @@
 """
 import unittest
 
-# TODO: Імпортуйте функції для тестування з вашого пакета
-# from src.назва_вашого_пакета.назва_модуля import ваша_функція
+from src.list_operations.statistics import average, max_value, min_value
+from src.list_operations.transformations import sort_list, reverse_list, remove_duplicates
 
 class TestLab6(unittest.TestCase):
 
@@ -14,20 +14,36 @@ class TestLab6(unittest.TestCase):
         """Приклад тестового випадку."""
         self.assertEqual(2 + 2, 4)
 
-    # TODO: Додайте тестові випадки для функцій у вашому пакеті.
-    # def test_your_function(self):
-    #     """Тестовий випадок для вашої_функції."""
-    #     # Приклад перевірки
-    #     self.assertEqual(ваша_функція(вхідні_дані), очікуваний_результат)
+    # тести для модуля statistics
+    def test_average(self):
+        """Тест для функції average."""
+        self.assertEqual(average([1, 2, 3, 4]), 2.5)
+        self.assertEqual(average([10, 20]), 15)
+        self.assertEqual(average([]), 0)
 
-    # def test_another_function_with_edge_cases(self):
-    #     """Тестовий випадок для іншої_функції з граничними випадками."""
-    #     # Тест з нулем
-    #     self.assertEqual(інша_функція(0), очікуваний_для_нуля)
-    #     # Тест з від'ємним числом
-    #     self.assertEqual(інша_функція(-5), очікуваний_для_від'ємного)
-    #     # Тест з великим числом
-    #     self.assertEqual(інша_функція(1000), очікуваний_для_великого)
+    def test_max_value(self):
+        """Тест для функції max_value."""
+        self.assertEqual(max_value([1, 5, 3]), 5)
+        self.assertIsNone(max_value([]))
+
+    def test_min_value(self):
+        """Тест для функції min_value."""
+        self.assertEqual(min_value([4, 2, 9]), 2)
+        self.assertIsNone(min_value([]))
+
+    # тести для модуля transformations
+    def test_sort_list(self):
+        """Тест для функції sort_list."""
+        self.assertEqual(sort_list([3, 1, 2]), [1, 2, 3])
+
+    def test_reverse_list(self):
+        """Тест для функції reverse_list."""
+        self.assertEqual(reverse_list([1, 2, 3]), [3, 2, 1])
+
+    def test_remove_duplicates(self):
+        """Тест для функції remove_duplicates."""
+        self.assertEqual(remove_duplicates([1, 2, 2, 3, 1]), [1, 2, 3])
+
 
 
 if __name__ == '__main__':
