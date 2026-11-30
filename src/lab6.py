@@ -5,8 +5,8 @@
 import math
 import requests
 
-from list_operations.statistics import average, max_value, min_value
-from list_operations.transformations import sort_list, reverse_list, remove_duplicates
+from src.list_operations.statistics import average, max_value, min_value
+from src.list_operations.transformations import sort_list, reverse_list, remove_duplicates
 
 def main():
     """Основна функція для демонстрації використання модулів та пакетів."""
